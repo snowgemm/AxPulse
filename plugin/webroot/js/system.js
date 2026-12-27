@@ -1339,7 +1339,7 @@
 
   // --- In-WebUI GitHub Release Updater (zero-$, SHA-256 verified when curl available) ---
   const APP_VERSION = "v2.1.1";
-  const DEFAULT_GH_REPO = "snowgemm/AxPulse-Engine";
+  const DEFAULT_GH_REPO = "snowgemm/AxPulse";
   const REPO_RE = /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/;
   const ASSET_NAME_RE = /^[a-zA-Z0-9_.-]+\.zip$/;
   const GH_DL_URL_RE = /^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/releases\/download\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/;
@@ -1379,7 +1379,12 @@
   function initUpdater() {
     const inp = document.getElementById("ghRepoInput");
     if (inp && !inp.value) {
-      inp.value = Ax.store.get("ax_gh_repo", DEFAULT_GH_REPO);
+      let saved = Ax.store.get("ax_gh_repo", DEFAULT_GH_REPO);
+      if (saved === "snowgemm/AxPulse-Engine") {
+        saved = DEFAULT_GH_REPO;
+        Ax.store.set("ax_gh_repo", saved);
+      }
+      inp.value = saved;
     }
   }
 
