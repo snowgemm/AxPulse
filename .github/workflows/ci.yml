@@ -20,7 +20,7 @@ jobs:
       run:
         working-directory: axpulsed
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -38,7 +38,7 @@ jobs:
     name: Shell & WebUI lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check POSIX shell syntax
         run: |
           for f in plugin/*.sh; do
@@ -59,7 +59,7 @@ jobs:
     needs: [rust-check, scripts-and-webui]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-unknown-linux-musl,armv7-unknown-linux-musleabihf
@@ -81,7 +81,7 @@ jobs:
           ls -lh plugin/bin/
           (cd plugin && zip -9 -r ../AxPulse_Engine_v2.1.1_Rust.zip .)
           sha256sum AxPulse_Engine_v2.1.1_Rust.zip > SHA256SUMS.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: AxPulse_Engine_v2.1.1_Rust
           path: |
