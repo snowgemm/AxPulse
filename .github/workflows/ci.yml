@@ -20,7 +20,7 @@ jobs:
       run:
         working-directory: axpulsed
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -38,7 +38,7 @@ jobs:
     name: Shell & WebUI lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check POSIX shell syntax
         run: |
           for f in plugin/*.sh; do
@@ -59,7 +59,7 @@ jobs:
     needs: [rust-check, scripts-and-webui]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-unknown-linux-musl,armv7-unknown-linux-musleabihf
