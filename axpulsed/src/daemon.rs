@@ -120,9 +120,9 @@ impl DaemonState {
         write_text_atomic(ACTIVE_FILE, "");
     }
 
-    fn handle_game_enter(&mut self, pkg: String) {
+    fn handle_game_enter(&mut self, pkg: &str) {
         write_text_atomic(ACTIVE_FILE, &format!("{pkg}\n"));
-        self.active_game = Some(pkg.clone());
+        self.active_game = Some(pkg.to_owned());
         self.game_ticks = 0;
 
         if flag_on("autoboost") {
@@ -249,8 +249,8 @@ impl DaemonState {
             let found = match_focused_game(&focus_lines, &games);
 
             match (found, self.active_game.as_deref()) {
-                (Some(pkg), None) => self.handle_game_enter(pkg),
-                (Some(pkg), cur) if cur != Some(pkg.as_str()) => self.handle_game_enter(pkg),
+                (Some(pkg), None) => self.handle_game_enter(&pkg),
+                (Some(pkg), cur) if cur != Some(pkg.as_str()) => self.handle_game_enter(&pkg),
                 (Some(_), Some(_)) => self.handle_game_active(),
                 (None, Some(prev)) => {
                     let prev_owned = prev.to_owned();
