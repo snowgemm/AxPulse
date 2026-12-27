@@ -249,6 +249,7 @@ impl DaemonState {
             let found = match_focused_game(&focus_lines, &games);
 
             match (found, self.active_game.as_deref()) {
+                (Some(pkg), None) => self.handle_game_enter(pkg),
                 (Some(pkg), cur) if cur != Some(pkg.as_str()) => self.handle_game_enter(pkg),
                 (Some(_), Some(_)) => self.handle_game_active(),
                 (None, Some(prev)) => {
