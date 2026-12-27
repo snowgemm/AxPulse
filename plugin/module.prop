@@ -1,0 +1,8 @@
+id=axpulse_engine
+name=AxPulse Engine
+version=v2.1.1
+versionCode=24
+author=AxPulse
+banner=banner.png
+axeronPlugin=10000
+description=Non-Root Android tuning plugin: refresh rate profiles, per-game Game Mode/downscale/FPS/AOT, thermal-guarded Auto Boost, background hibernation, Wi-Fi/DNS check, and full stock restore.

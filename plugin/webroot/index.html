@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AxPulse Engine</title>
+  <link rel="stylesheet" href="/internal/insets.css" />
+  <link rel="stylesheet" href="css/app.css?v=211" />
+</head>
+<body>
+  <div class="boot-loader" id="bootLoader" role="status" aria-live="polite">
+    <div class="boot-box">
+      <div class="boot-title">AxPulse</div>
+      <div class="boot-sub">v2.1.1 • Non-Root</div>
+      <div class="boot-meta">
+        <span id="bootStep">Đang khởi tạo...</span>
+        <span class="boot-pct" id="bootPct">0%</span>
+      </div>
+      <div class="meter"><div class="meter-fill" id="bootFill"></div></div>
+    </div>
+  </div>
+  <div class="inset-top"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>AxPulse</h1>
+        <div class="topbar-sub" id="deviceMeta">v2.1.1 • Non-Root</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnLang" aria-label="Language">EN</button>
+        <button class="icon-btn" id="btnTheme" aria-label="Theme">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn" id="btnPin" aria-label="Shortcut">
+          <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section class="panel active" id="tab-home">
+      <div class="status-card">
+        <div class="status-head">
+          <span class="status-title" data-i18n="status_title">Trạng thái thiết bị</span>
+          <span class="pill" id="modeBadge">Non-Root</span>
+        </div>
+
+        <div class="meter-row">
+          <div class="meter-meta">
+            <strong id="ramStat">RAM --</strong>
+            <span id="storageStat">--</span>
+          </div>
+          <div class="meter"><div class="meter-fill" id="ramBar"></div></div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="tele-cell">
+            <div class="tele-k" data-i18n="stat_bat">Pin &amp; Nhiệt</div>
+            <div class="tele-v" id="tempStat">--</div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-k" data-i18n="stat_thermal">Nhiệt độ máy</div>
+            <div class="tele-v" id="thermalStat">--</div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-k" data-i18n="stat_games">Game Boost</div>
+            <div class="tele-v" id="boostStat">--</div>
+          </div>
+        </div>
+      </div>
+
+            <div class="notice" id="heatAlert" role="status" aria-live="polite"></div>
+
+      <div class="group" id="tierCard" style="display:none;">
+        <div class="group-card padded" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="min-width:0; flex:1;">
+            <div class="pref-title" id="tierTitle">--</div>
+            <div class="pref-desc" id="tierDesc">--</div>
+          </div>
+          <button class="btn btn-tonal" id="btnApplyTier" data-i18n="btn_apply_tier">Áp dụng</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-card">
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="master_on">Kích hoạt AxPulse Engine</div>
+              <div class="pref-desc" data-i18n="master_on_d">Tắt để tạm dừng toàn bộ script &amp; trả cài đặt về gốc (không cần gỡ)</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swMaster" checked /><span class="sw-track"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_profiles">Chế độ hoạt động</h2>
+        <div class="group-card">
+          <button class="profile-row" data-profile="balanced">
+            <span class="radio-ring"></span>
+            <span class="pref-text">
+              <div class="pref-title" data-i18n="prof_bal">Cân bằng</div>
+              <div class="pref-desc" data-i18n="prof_bal_d">Mượt hàng ngày, đóng băng app nền, giữ pin chờ ổn định</div>
+            </span>
+          </button>
+          <button class="profile-row" data-profile="gaming">
+            <span class="radio-ring"></span>
+            <span class="pref-text">
+              <div class="pref-title" data-i18n="prof_game">Hiệu năng (Max Hz)</div>
+              <div class="pref-desc" data-i18n="prof_game_d">Khóa tần số quét cao nhất, tắt mờ cửa sổ, giảm trễ chạm</div>
+            </span>
+          </button>
+          <button class="profile-row" data-profile="battery">
+            <span class="radio-ring"></span>
+            <span class="pref-text">
+              <div class="pref-title" data-i18n="prof_bat">Tiết kiệm pin</div>
+              <div class="pref-desc" data-i18n="prof_bat_d">Khóa 60Hz, hạn chế tiến trình nền &amp; tắt quét Wi-Fi/BT ngầm</div>
+            </span>
+          </button>
+          <button class="profile-row" data-profile="lite">
+            <span class="radio-ring"></span>
+            <span class="pref-text">
+              <div class="pref-title" data-i18n="prof_lite">Siêu nhẹ (Máy cực yếu)</div>
+              <div class="pref-desc" data-i18n="prof_lite_d">Tắt hẳn hoạt ảnh (0x), tắt làm mờ, khóa 60Hz &amp; tắt Auto Boost tránh quá nhiệt</div>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_auto">Tự động hóa</h2>
+        <div class="group-card">
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="auto_shizuku">Tự khởi động Shizuku</div>
+              <div class="pref-desc" data-i18n="auto_shizuku_d">Tự kích hoạt Shizuku mỗi khi AxManager khởi chạy</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swAutoShizuku" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="auto_lowbat">Tiết kiệm pin khi &le; 20%</div>
+              <div class="pref-desc" data-i18n="auto_lowbat_d">Tự hạ 60Hz khi pin yếu và trả lại khi cắm sạc</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swAutoLowBat" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="auto_charge">Sạc mát khi tắt màn hình</div>
+              <div class="pref-desc" data-i18n="auto_charge_d">Hạn chế tác vụ nền lúc cắm sạc để giảm nhiệt</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swAutoCharge" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="auto_maint">Bảo trì &amp; quét game định kỳ</div>
+              <div class="pref-desc" data-i18n="auto_maint_d">Dọn cache nhẹ và cập nhật game mới lúc tắt màn hình</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swAutoMaint" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="auto_doze">Ép Deep Doze sau 2 phút tắt màn</div>
+              <div class="pref-desc" data-i18n="auto_doze_d">Giảm hao pin chờ (có thể làm chậm thông báo một chút)</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swAutoDoze" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="auto_clean">Tự dọn RAM &amp; Cache liên tục</div>
+              <div class="pref-desc" data-i18n="auto_clean_d">Tự giải phóng nền mỗi ~1 phút &amp; dọn cache định kỳ (chỉ chạy ngoài game)</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swAutoClean" /><span class="sw-track"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_net">Mạng &amp; DNS</h2>
+        <div class="group-card padded">
+          <div class="wifi-strip">
+            <span id="wifiInfo">Wi-Fi: --</span>
+            <button class="btn btn-tonal btn-sm" id="btnWifiCheck" data-i18n="btn_refresh">Làm mới</button>
+          </div>
+          <div class="meter"><div class="meter-fill" id="wifiMeterFill"></div></div>
+
+          <div class="ping-list">
+            <div class="ping-item">
+              <span class="ping-name">Cloudflare</span>
+              <div class="meter"><div class="meter-fill" id="barCf"></div></div>
+              <span class="ping-val" id="pingCf">-- ms</span>
+            </div>
+            <div class="ping-item">
+              <span class="ping-name">Google</span>
+              <div class="meter"><div class="meter-fill" id="barGg"></div></div>
+              <span class="ping-val" id="pingGg">-- ms</span>
+            </div>
+            <div class="ping-item">
+              <span class="ping-name">AdGuard</span>
+              <div class="meter"><div class="meter-fill" id="barAg"></div></div>
+              <span class="ping-val" id="pingAg">-- ms</span>
+            </div>
+          </div>
+
+          <div class="ping-sub">
+            <span id="jitterCf">1.1.1.1</span>
+            <span id="jitterGg">8.8.8.8</span>
+            <span id="jitterAg" data-i18n="dns_adblock">Chặn quảng cáo</span>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-tonal" id="btnPing" data-i18n="btn_ping">Đo Ping</button>
+            <button class="btn btn-ok" id="btnBestDns" data-i18n="btn_best_dns">Chọn DNS nhanh nhất</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:8px;">
+        <button class="btn btn-primary" id="btnClean" data-i18n="btn_clean">Dọn RAM &amp; Cache</button>
+        <button class="btn btn-ok" id="btnCool" data-i18n="btn_cool">Hạ nhiệt ngay</button>
+      </div>
+      <button class="btn btn-err" id="btnReset" style="width:100%;" data-i18n="btn_reset">Khôi phục gốc</button>
+    </section>
+
+    <!-- GAMES -->
+    <section class="panel" id="tab-games">
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_ingame">Khi vào game</h2>
+        <div class="group-card">
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="game_boost">Auto Boost &amp; giới hạn nhiệt</div>
+              <div class="pref-desc" data-i18n="game_boost_d">Bật Fixed Performance &amp; Wi-Fi Low-Latency trong game, tự hạ nếu pin &ge; 41°C</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swAutoBoost" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="game_bright">Khóa độ sáng tự động</div>
+              <div class="pref-desc" data-i18n="game_bright_d">Tránh tối màn hình khi tay che cảm biến, tự trả lại khi thoát</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swAutoBright" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="game_dnd">Không làm phiền (DND)</div>
+              <div class="pref-desc" data-i18n="game_dnd_d">Ẩn thông báo khi vào game, tự tắt khi thoát</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swAutoDnd" /><span class="sw-track"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_my_games">Danh sách game</h2>
+        <div class="group-card padded" style="margin-bottom:10px;">
+          <div class="pref-title" data-i18n="game_batch_ds">Hạ độ phân giải (Downscale) mọi game</div>
+          <div class="pref-desc" data-i18n="game_batch_ds_d">Áp dụng nhanh mức render cho toàn bộ game đã thêm để giữ ổn định FPS</div>
+          <div class="seg seg-4" style="margin-top:8px;">
+            <button class="seg-btn all-ds-btn" data-all-ds="1.0">100%</button>
+            <button class="seg-btn all-ds-btn" data-all-ds="0.85">85%</button>
+            <button class="seg-btn all-ds-btn" data-all-ds="0.75">75%</button>
+            <button class="seg-btn all-ds-btn" data-all-ds="0.65">65%</button>
+          </div>
+        </div>
+        <div class="group-card padded" id="configuredGames">
+          <div class="empty" data-i18n="empty_games">Chưa có game nào. Chọn ở mục bên dưới.</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_add_game">Thêm game từ máy</h2>
+        <div class="group-card padded">
+          <input type="text" class="field-input" id="appSearch" data-i18n-ph="ph_game_search" placeholder="Tìm tên game hoặc package..." />
+          <div class="app-list scroll" id="appPickerList">
+            <div class="empty" data-i18n="loading">Đang tải...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKGROUND APPS -->
+    <section class="panel" id="tab-bg">
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_bg_scan">Tiến trình nền</h2>
+        <div class="group-card padded">
+          <div class="hint" data-i18n="bg_hint">Ngủ đông chặn chạy ngầm nhưng vẫn mở app bình thường. Tắt tạm sẽ ẩn app cho đến khi bạn bấm Bật lại. Tránh áp dụng lên Zalo/Messenger.</div>
+          <div class="btn-row">
+            <button class="btn btn-tonal" id="btnScanRam" data-i18n="btn_scan_ram">Quét RAM nền</button>
+            <button class="btn btn-warn" id="btnScanWake" data-i18n="btn_scan_wake">Quét WakeLock</button>
+          </div>
+          <div class="app-list" id="ramHogsList">
+            <div class="empty" data-i18n="loading">Đang tải...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_bg_managed">Đang hạn chế</h2>
+        <div class="group-card padded" id="managedBgList">
+          <div class="empty" data-i18n="empty_bg">Chưa có ứng dụng nào đang bị hạn chế.</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_bg_pick">Chọn ứng dụng</h2>
+        <div class="group-card padded">
+          <div class="pref-row" style="padding-top:2px; padding-bottom:10px; border-top:none;">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="bg_show_sys">Hiện ứng dụng hệ thống</div>
+              <div class="pref-desc" data-i18n="bg_show_sys_d">Cho phép ngủ đông hoặc tắt tạm app cài sẵn (đã chặn lõi hệ thống)</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swShowSysBg" /><span class="sw-track"></span></label>
+          </div>
+          <input type="text" class="field-input" id="bgSearch" data-i18n-ph="ph_bg_search" placeholder="Tìm ứng dụng cần hạn chế..." />
+          <div class="app-list scroll" id="bgPickerList">
+            <div class="empty" data-i18n="loading">Đang tải...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEM / ADVANCED -->
+    <section class="panel" id="tab-adv">
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_display">Hiển thị &amp; ART</h2>
+        <div class="group-card">
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_anim">Hoạt ảnh 0.5x</div>
+              <div class="pref-desc" data-i18n="adv_anim_d">Giảm thời gian chuyển cảnh giao diện</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swAnim" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_freezer">Đóng băng app trong bộ nhớ đệm</div>
+              <div class="pref-desc" id="freezerDesc" data-i18n="adv_freezer_d">Bật cached_apps_freezer &amp; cgroup v2 freezer của Android</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swFreezer" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_blur">Tắt hiệu ứng mờ cửa sổ</div>
+              <div class="pref-desc" data-i18n="adv_blur_d">Giảm tải GPU cho SurfaceFlinger</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swBlur" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_nohdr">Tắt giải mã HDR Streaming (Android 13+)</div>
+              <div class="pref-desc" data-i18n="adv_nohdr_d">Ép YouTube/Netflix phát SDR giảm nóng GPU &amp; hết tối màn hình</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swNoHdr" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_phantom">Chống tắt tiến trình con (Phantom Killer)</div>
+              <div class="pref-desc" data-i18n="adv_phantom_d">Gỡ giới hạn 32 tiến trình nền cho Termux, giả lập &amp; AxManager</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swPhantom" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_freeform">Ép mọi app chạy Cửa sổ nổi / Chia đôi</div>
+              <div class="pref-desc" data-i18n="adv_freeform_d">Mở khóa đa cửa sổ cho cả app bị chặn như Gemini, game (cần mở lại app)</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swFreeform" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row block">
+            <div class="pref-title" data-i18n="adv_hz">Tần số quét màn hình</div>
+            <div class="pref-desc" id="hzHardwareNote">--</div>
+            <div class="seg" id="hzGroup" style="grid-template-columns: repeat(2, 1fr);">
+              <button class="seg-btn hz-btn active" data-hz="auto">Auto</button>
+              <button class="seg-btn hz-btn" data-hz="60.0">60Hz</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_force_max_hz">Ép Max Hz mọi app (90/120Hz+)</div>
+              <div class="pref-desc" data-i18n="adv_force_max_hz_d">Chặn ROM (ColorOS/MIUI/OneUI) tự hạ về 60Hz trong game &amp; video (chỉ có tác dụng trên màn 90Hz+)</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swForceMaxHz" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row block">
+            <div class="pref-title" data-i18n="adv_art">Biên dịch ART lai &amp; TRIM bộ nhớ</div>
+            <div class="pref-desc" data-i18n="adv_art_d">Biên dịch speed cho SystemUI/Launcher/Camera + speed-profile cho app người dùng, kèm sm fstrim</div>
+            <div class="seg" style="grid-template-columns: repeat(2, 1fr); margin-top:10px;">
+              <button class="seg-btn art-mode-btn active" data-art-mode="speed-profile">speed-profile</button>
+              <button class="seg-btn art-mode-btn" data-art-mode="everything-profile">everything-profile</button>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn btn-ok" id="btnDexopt" style="flex:1;" data-i18n="btn_art">Chạy ART lai</button>
+              <button class="btn btn-tonal" id="btnFstrim" data-i18n="btn_fstrim">TRIM Flash</button>
+              <button class="btn btn-err" id="btnDexoptStop" style="display:none;" data-i18n="btn_stop">Dừng</button>
+            </div>
+            <div class="progress-box" id="artProgressBox">
+              <div class="progress-head">
+                <span id="artStatusText">...</span>
+                <span id="artPctText" class="c-ok">0%</span>
+              </div>
+              <div class="meter"><div class="meter-fill" id="artBarFill" style="background:var(--ok);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_touch">Cảm ứng &amp; DPI</h2>
+        <div class="group-card">
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_touch">Giảm trễ nhấn giữ (250ms)</div>
+              <div class="pref-desc" data-i18n="adv_touch_d">Rút ngắn long_press và multi_press timeout</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swTouchDelay" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_ptr">Tăng tốc độ con trỏ (+3)</div>
+              <div class="pref-desc" data-i18n="adv_ptr_d">Chỉnh pointer_speed hệ thống lên +3</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swPointer" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_ui_audio">Tắt âm chạm &amp; rung giao diện</div>
+              <div class="pref-desc" data-i18n="adv_ui_audio_d">Giảm độ trễ I/O phản hồi chạm trên máy RAM thấp</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swUiAudio" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row block">
+            <div class="pref-title" data-i18n="adv_dpi">Chiều rộng tối thiểu (DPI)</div>
+            <div class="pref-desc" id="dpiDesc">--</div>
+            <div class="seg seg-3">
+              <button class="seg-btn dpi-btn active" data-dpi="reset" data-i18n="opt_default">Mặc định</button>
+              <button class="seg-btn dpi-btn" data-dpi="110" data-i18n="dpi_110">+10% Rộng</button>
+              <button class="seg-btn dpi-btn" data-dpi="120" data-i18n="dpi_120">+20% Game</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_power">Pin &amp; Mạng</h2>
+        <div class="group-card">
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_scan">Tắt quét Wi-Fi &amp; Bluetooth ngầm</div>
+              <div class="pref-desc" data-i18n="adv_scan_d">Dừng quét vị trí khi đã tắt Wi-Fi/BT</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swScan" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_bat">Pin thích ứng &amp; Doze</div>
+              <div class="pref-desc" data-i18n="adv_bat_d">Hạn chế ứng dụng ít dùng hoạt động nền</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swBattery" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_gms">GMS Doze</div>
+              <div class="pref-desc" data-i18n="adv_gms_d">Gỡ Google Play Services khỏi whitelist (tắt nếu trễ thông báo)</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swGmsDoze" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row block">
+            <div class="pref-title" data-i18n="adv_cn_notif">Fix chậm thông báo (Máy nội địa)</div>
+            <div class="pref-desc" data-i18n="adv_cn_notif_d">Giữ FCM (Google Play Services), Zalo, Messenger, Telegram, Gmail chạy nền ổn định trên ROM nội địa</div>
+            <button class="btn btn-ok" id="btnFixNotif" style="width:100%; margin-top:10px;" data-i18n="btn_fix_notif">Áp dụng Fix thông báo ngay</button>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="adv_net">Giữ Wi-Fi ổn định</div>
+              <div class="pref-desc" data-i18n="adv_net_d">Không ngắt Wi-Fi khi nghỉ &amp; tắt chạy song song dữ liệu di động</div>
+            </div>
+            <label class="sw"><input type="checkbox" id="swNet" /><span class="sw-track"></span></label>
+          </div>
+          <div class="pref-row block">
+            <div class="pref-title">Private DNS</div>
+            <div class="seg seg-4">
+              <button class="seg-btn dns-btn" data-dns="off" data-i18n="dns_off">Tắt (Nhanh)</button>
+              <button class="seg-btn dns-btn" data-dns="one.one.one.one">Cloudflare</button>
+              <button class="seg-btn dns-btn" data-dns="dns.google">Google</button>
+              <button class="seg-btn dns-btn" data-dns="dns.adguard-dns.com">AdGuard</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_update">Cập nhật từ GitHub</h2>
+        <div class="group-card">
+          <div class="pref-row block">
+            <div class="pref-title" data-i18n="upd_repo_title">Kho GitHub Releases</div>
+            <div class="pref-desc" id="updateStatus" data-i18n="upd_idle">Phiên bản hiện tại: v2.1.1 · Nhấn kiểm tra để tìm bản phát hành mới</div>
+            <input class="field-input" id="ghRepoInput" type="text" autocomplete="off" spellcheck="false" placeholder="owner/repo (vd: snowgemm/AxPulse-Engine)" style="margin-top:8px;" />
+            <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btnCheckUpdate" style="flex:1;" data-i18n="btn_check_update">Kiểm tra bản mới</button>
+              <button class="btn btn-ok" id="btnDownloadUpdate" style="flex:1; display:none;" data-i18n="btn_download_update">Tải ZIP</button>
+              <button class="btn btn-tonal" id="btnOpenRelease" style="display:none;" data-i18n="btn_open_release">Mở Release</button>
+            </div>
+            <pre class="log-pre" id="updateNotes" style="display:none; margin-top:8px; max-height:160px;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_qol">Tiến trình nền &amp; Sao lưu</h2>
+        <div class="group-card">
+          <div class="pref-row">
+            <div class="pref-text">
+              <div class="pref-title" data-i18n="daemon_title">Trạng thái daemon (service.sh)</div>
+              <div class="pref-desc" id="daemonStatus">--</div>
+            </div>
+            <button class="btn btn-tonal" id="btnRestartDaemon" data-i18n="btn_restart_daemon">Khởi chạy lại</button>
+          </div>
+          <div class="pref-row block">
+            <div class="pref-title" data-i18n="cfg_backup_title">Sao lưu &amp; Khôi phục cấu hình (JSON)</div>
+            <div class="pref-desc" data-i18n="cfg_backup_desc">Lưu/nạp danh sách game, mức downscale/FPS/ANGLE, app ngủ đông tại /sdcard/Download/axpulse_backup.json</div>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn btn-tonal" id="btnExportCfg" style="flex:1;" data-i18n="btn_export_cfg">Xuất JSON</button>
+              <button class="btn btn-ok" id="btnImportCfg" style="flex:1;" data-i18n="btn_import_cfg">Nhập JSON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group-label" data-i18n="sec_diag">Chẩn đoán sâu (Thực chứng)</h2>
+        <div class="group-card padded">
+          <div class="hint" data-i18n="diag_hint">Đọc trực tiếp từ nhân hệ thống: RAM/Swap ảo, dịch vụ Trợ năng gây khựng, pipeline Vulkan/GL, SurfaceFlinger jank &amp; WakeLock/Crash.</div>
+          <button class="btn btn-primary" id="btnDiag" style="width:100%;" data-i18n="btn_diag">Chạy chẩn đoán sâu</button>
+                    <pre class="log-pre" id="diagReport" style="display:none; margin-top:10px; max-height:260px;"></pre>
+          <div id="diagQuickActions" style="display:none; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+            <div class="pref-title" data-i18n="gfx_title">Đo khung hình thực (GfxInfo P50/P95/P99)</div>
+            <div class="pref-desc" data-i18n="gfx_desc">Đo độ trễ khung hình &amp; % giật thực tế trước/sau khi tối ưu cho SystemUI hoặc Game</div>
+            <select class="field-select" id="gfxTargetSel" style="width:100%; margin-top:8px;">
+              <option value="com.android.systemui">SystemUI</option>
+            </select>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn btn-tonal" id="btnGfxReset" style="flex:1;" data-i18n="btn_gfx_reset">Reset mốc đo</button>
+              <button class="btn btn-ok" id="btnGfxMeasure" style="flex:1;" data-i18n="btn_gfx_measure">Đọc P95 / P99</button>
+            </div>
+            <pre class="log-pre" id="gfxReport" style="display:none; margin-top:8px; max-height:190px;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <details class="log-details">
+        <summary data-i18n="log_title">Nhật ký lệnh</summary>
+        <pre class="log-pre" id="log"></pre>
+      </details>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav" role="tablist">
+    <div class="nav-glass-lens" id="navGlassLens" aria-hidden="true">
+      <div class="nav-lens-mirror" id="navLensMirror"></div>
+    </div>
+    <div class="nav-glass-rim" id="navGlassRim" aria-hidden="true"></div>
+    <button class="nav-item active" role="tab" aria-selected="true" data-tab="home">
+      <span class="nav-pill">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      </span>
+      <span data-i18n="tab_home">Tổng quan</span>
+    </button>
+    <button class="nav-item" role="tab" aria-selected="false" data-tab="games">
+      <span class="nav-pill">
+        <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+      </span>
+      <span data-i18n="tab_games">Game</span>
+    </button>
+    <button class="nav-item" role="tab" aria-selected="false" data-tab="bg">
+      <span class="nav-pill">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+      </span>
+      <span data-i18n="tab_bg">App nền</span>
+    </button>
+    <button class="nav-item" role="tab" aria-selected="false" data-tab="adv">
+      <span class="nav-pill">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </span>
+      <span data-i18n="tab_adv">Hệ thống</span>
+    </button>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/i18n.js?v=211"></script>
+  <script defer src="js/bridge.js?v=211"></script>
+  <script defer src="js/system.js?v=211"></script>
+  <script defer src="js/games.js?v=211"></script>
+  <script defer src="js/apps.js?v=211"></script>
+  <script defer src="js/main.js?v=211"></script>
+</body>
+</html>

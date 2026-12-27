@@ -1,0 +1,39 @@
+[package]
+name = "axpulsed"
+version = "2.1.1"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+description = "Event-driven non-root Android optimization daemon for AxPulse Engine"
+repository = "https://github.com/snowgemm/AxPulse-Engine"
+readme = "../README.md"
+keywords = ["android", "daemon", "inotify", "optimization", "non-root"]
+categories = ["command-line-utilities", "os::unix-apis"]
+
+[dependencies]
+libc = "0.2"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+missing_debug_implementations = "warn"
+unused_crate_dependencies = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+module_name_repetitions = "allow"
+too_many_lines = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_precision_loss = "allow"
+similar_names = "allow"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

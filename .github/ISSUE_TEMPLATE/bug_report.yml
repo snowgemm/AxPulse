@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a bug in axpulsed, shell scripts, or the WebUI
+labels: ["bug"]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: "e.g. OPPO Reno6 Z 5G, ColorOS 13 / Android 13, Dimensity 800U"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Daemon runtime
+      options:
+        - "Native Rust daemon (axpulsed)"
+        - "POSIX shell fallback (service.sh)"
+        - "One-shot mode (idle)"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Enable toggle X\n2. Launch app Y\n3. Observe Z"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output from /data/local/tmp/axpulse_engine/service.log
+      render: shell

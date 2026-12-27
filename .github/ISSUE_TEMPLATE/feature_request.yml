@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose a UID 2000 (non-root) improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed UID 2000 command or behavior
+      description: Must work without root and be cleanly reversible in uninstall.sh.
+    validations:
+      required: true

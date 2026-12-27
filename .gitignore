@@ -1,0 +1,6 @@
+/axpulsed/target/
+/plugin/bin/
+/*.zip
+/SHA256SUMS.txt
+.DS_Store
+*.swp
