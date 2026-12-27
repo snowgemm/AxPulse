@@ -127,7 +127,10 @@ impl DaemonState {
 
         if flag_on("autoboost") {
             let temp = get_bat_info().temp_tenths;
-            if match temp { None => true, Some(t) => t < THERMAL_PAUSE_TENTHS } {
+            if match temp {
+                None => true,
+                Some(t) => t < THERMAL_PAUSE_TENTHS,
+            } {
                 let _ = run_quiet(
                     "cmd",
                     &["power", "set-fixed-performance-mode-enabled", "true"],
@@ -147,7 +150,10 @@ impl DaemonState {
             let cur_bm = run_out("settings", &["get", "system", "screen_brightness_mode"]);
             if cur_bm.trim() == "1" {
                 self.hooks.bright_saved = Some("1".to_owned());
-                let _ = run_quiet("settings", &["put", "system", "screen_brightness_mode", "0"]);
+                let _ = run_quiet(
+                    "settings",
+                    &["put", "system", "screen_brightness_mode", "0"],
+                );
             }
         }
         force_off_rot_and_data();
@@ -376,7 +382,8 @@ mod tests {
         let false_match = "mCurrentFocus=Window{123 u0 com.game.pro/com.game.pro.MainActivity}";
         assert_eq!(match_focused_game(false_match, &games), None);
 
-        let slash_match = "mCurrentFocus=Window{123 u0 com.tencent.ig/com.epicgames.ue4.GameActivity}";
+        let slash_match =
+            "mCurrentFocus=Window{123 u0 com.tencent.ig/com.epicgames.ue4.GameActivity}";
         assert_eq!(
             match_focused_game(slash_match, &games),
             Some("com.tencent.ig".to_owned())

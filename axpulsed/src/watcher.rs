@@ -54,7 +54,8 @@ impl InotifyWatcher {
             if remaining.is_zero() {
                 return;
             }
-            let timeout_ms = i32::try_from(remaining.as_millis().min(i32::MAX as u128)).unwrap_or(i32::MAX);
+            let timeout_ms =
+                i32::try_from(remaining.as_millis().min(i32::MAX as u128)).unwrap_or(i32::MAX);
             // SAFETY: `pfd` points to a single valid `pollfd` struct.
             let rc = unsafe { libc::poll(&mut pfd, 1, timeout_ms) };
             if rc > 0 {

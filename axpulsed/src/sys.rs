@@ -48,7 +48,10 @@ pub(crate) fn spawn_reaped(prog: &'static str, args: &'static [&'static str]) {
 }
 
 pub(crate) fn notify_sys(msg: &str) {
-    let _ = run_quiet("cmd", &["notification", "post", "-t", "AxPulse", "axpulse", msg]);
+    let _ = run_quiet(
+        "cmd",
+        &["notification", "post", "-t", "AxPulse", "axpulse", msg],
+    );
 }
 
 pub(crate) fn parse_bat_info(raw: &str) -> BatInfo {
@@ -197,7 +200,10 @@ pub(crate) fn detect_max_hz() -> Option<&'static str> {
 
 pub(crate) fn force_off_rot_and_data() {
     let _ = run_quiet("cmd", &["netpolicy", "set", "restrict-background", "false"]);
-    let _ = run_quiet("settings", &["put", "system", "accelerometer_rotation", "0"]);
+    let _ = run_quiet(
+        "settings",
+        &["put", "system", "accelerometer_rotation", "0"],
+    );
     let _ = run_quiet("settings", &["put", "system", "user_rotation", "0"]);
     if !run_quiet("wm", &["user-rotation", "lock", "0"]) {
         let _ = run_quiet("cmd", &["window", "set-user-rotation", "lock", "0"]);
@@ -239,7 +245,10 @@ pub(crate) fn apply_oem_hz(oem: &str, mode: &str, hz_opt: Option<&str>) {
             let _ = run_quiet("settings", &["put", "secure", "speed_mode_enable", "0"]);
             let _ = run_quiet("settings", &["delete", "secure", "user_refresh_rate"]);
             let _ = run_quiet("settings", &["delete", "secure", "miui_refresh_rate"]);
-            let _ = run_quiet("settings", &["delete", "system", "thermal_limit_refresh_rate"]);
+            let _ = run_quiet(
+                "settings",
+                &["delete", "system", "thermal_limit_refresh_rate"],
+            );
         }
     } else if oem.contains("samsung") {
         let (resp, trans, rate) = match mode {
@@ -259,7 +268,10 @@ pub(crate) fn apply_oem_hz(oem: &str, mode: &str, hz_opt: Option<&str>) {
         let _ = run_quiet("settings", &["put", "secure", "refresh_rate_mode", rate]);
     } else if oem.contains("oppo") || oem.contains("realme") || oem.contains("oneplus") {
         let v = if mode == "gaming" { "1" } else { "0" };
-        let _ = run_quiet("settings", &["put", "system", "high_performance_mode_on", v]);
+        let _ = run_quiet(
+            "settings",
+            &["put", "system", "high_performance_mode_on", v],
+        );
         if mode == "gaming" && hz_int.parse::<u32>().unwrap_or(0) >= 90 {
             let _ = run_quiet(
                 "settings",
@@ -274,7 +286,10 @@ pub(crate) fn apply_oem_hz(oem: &str, mode: &str, hz_opt: Option<&str>) {
         } else {
             "1"
         };
-        let _ = run_quiet("settings", &["put", "system", "vivo_screen_refresh_rate_mode", v]);
+        let _ = run_quiet(
+            "settings",
+            &["put", "system", "vivo_screen_refresh_rate_mode", v],
+        );
     } else if oem.contains("tecno")
         || oem.contains("infinix")
         || oem.contains("itel")
@@ -284,13 +299,23 @@ pub(crate) fn apply_oem_hz(oem: &str, mode: &str, hz_opt: Option<&str>) {
             let _ = run_quiet("settings", &["put", "system", "tran_refresh_mode", hz_int]);
             let _ = run_quiet(
                 "settings",
-                &["put", "system", "last_tran_refresh_mode_in_refresh_setting", hz_int],
+                &[
+                    "put",
+                    "system",
+                    "last_tran_refresh_mode_in_refresh_setting",
+                    hz_int,
+                ],
             );
         } else if mode == "battery" {
             let _ = run_quiet("settings", &["put", "system", "tran_refresh_mode", "60"]);
             let _ = run_quiet(
                 "settings",
-                &["put", "system", "last_tran_refresh_mode_in_refresh_setting", "60"],
+                &[
+                    "put",
+                    "system",
+                    "last_tran_refresh_mode_in_refresh_setting",
+                    "60",
+                ],
             );
         } else {
             let _ = run_quiet("settings", &["put", "system", "tran_refresh_mode", "0"]);
@@ -439,7 +464,10 @@ mod tests {
 
     #[test]
     fn parses_max_refresh_rate_buckets() {
-        assert_eq!(parse_max_hz("mode={id=1, fps=60.0} mode={id=2, fps=90.0}"), Some("90.0"));
+        assert_eq!(
+            parse_max_hz("mode={id=1, fps=60.0} mode={id=2, fps=90.0}"),
+            Some("90.0")
+        );
         assert_eq!(parse_max_hz("fps=120.00001"), Some("120.0"));
         assert_eq!(parse_max_hz("fps=165"), Some("165.0"));
         assert_eq!(parse_max_hz("no modes"), None);

@@ -44,7 +44,7 @@ echo "[ 80%] Idle Processes"
 echo "├─ cmd: soft trim (BACKGROUND, excludes core/messaging/AxManager)"
 FG_LINE="$(dumpsys window displays 2>/dev/null | grep -m1 'mCurrentFocus=')"
 TRIMMED=0
-for upkg in $(ps -A -o NAME 2>/dev/null | grep -E '^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$' | sort -u | head -n 16); do
+for upkg in $(ps -A -o NAME 2>/dev/null | sed -nE '/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/p' | sort -u | head -n 16); do
     case "$FG_LINE" in *"$upkg"*) continue ;; esac
     case "$upkg" in com.android.systemui|com.android.settings|com.google.android.gms|com.zing.zalo|com.facebook.orca|org.telegram.messenger|com.whatsapp|*aod*|*alwayson*|*oplus.nas*|*oplus.athena*|*heytap.accessory*|*axmanager*|*axeron*) continue ;; esac
     am send-trim-memory "$upkg" BACKGROUND >/dev/null 2>&1

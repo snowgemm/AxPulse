@@ -671,7 +671,7 @@ while true; do
             free_pct="$(get_ram_free_pct)"
             if [ -n "$free_pct" ] && [ "$free_pct" -lt 30 ] 2>/dev/null; then
                 fg_line="$(dumpsys window displays 2>/dev/null | grep -m1 'mCurrentFocus')"
-                for upkg in $(ps -A -o NAME 2>/dev/null | grep -E '^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$' | sort -u | head -n 10); do
+                for upkg in $(ps -A -o NAME 2>/dev/null | sed -nE '/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/p' | sort -u | head -n 10); do
                     case "$fg_line" in *"$upkg"*) continue ;; esac
                     case "$upkg" in com.android.systemui|com.android.settings|com.google.android.gms|com.zing.zalo|com.facebook.orca|org.telegram.messenger|com.whatsapp|*aod*|*alwayson*|*oplus.nas*|*oplus.athena*|*heytap.accessory*|*axmanager*|*axeron*) continue ;; esac
                     am send-trim-memory "$upkg" BACKGROUND >/dev/null 2>&1
