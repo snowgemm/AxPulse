@@ -4,47 +4,76 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release version (for example v2.1.2)"
+        required: true
+        type: string
 
 permissions:
   contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  RELEASE_TAG: ${{ inputs.tag_name || github.ref_name }}
 
 jobs:
   release:
     name: Build & Publish GitHub Release
     runs-on: ubuntu-latest
     steps:
+      - name: Validate release tag
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid tag '$RELEASE_TAG'. Expected format like v2.1.2."
+            exit 1
+          fi
+          echo "Preparing release $RELEASE_TAG"
+
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
+
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
           targets: aarch64-unknown-linux-musl,armv7-unknown-linux-musleabihf
+
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: axpulsed
+
       - name: Verify tests and lints
         working-directory: axpulsed
         run: |
           cargo fmt --all -- --check
           cargo clippy --all-targets -- -D warnings
           cargo test
+
       - name: Build static ARM binaries
         working-directory: axpulsed
         run: |
           cargo build --release --target aarch64-unknown-linux-musl
           cargo build --release --target armv7-unknown-linux-musleabihf
+
       - name: Package release ZIP and checksums
         run: |
-          TAG="${GITHUB_REF_NAME}"
           mkdir -p plugin/bin
           cp axpulsed/target/aarch64-unknown-linux-musl/release/axpulsed plugin/bin/axpulsed-arm64
           cp axpulsed/target/armv7-unknown-linux-musleabihf/release/axpulsed plugin/bin/axpulsed-arm32
           chmod 755 plugin/bin/axpulsed-arm64 plugin/bin/axpulsed-arm32
-          (cd plugin && zip -9 -r "../AxPulse_Engine_${TAG}_Rust.zip" .)
-          sha256sum "AxPulse_Engine_${TAG}_Rust.zip" > SHA256SUMS.txt
+          (cd plugin && zip -9 -r "../AxPulse_Engine_${RELEASE_TAG}_Rust.zip" .)
+          sha256sum "AxPulse_Engine_${RELEASE_TAG}_Rust.zip" > SHA256SUMS.txt
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          target_commitish: ${{ github.sha }}
+          name: AxPulse Engine ${{ env.RELEASE_TAG }}
           generate_release_notes: true
           files: |
-            AxPulse_Engine_${{ github.ref_name }}_Rust.zip
+            AxPulse_Engine_${{ env.RELEASE_TAG }}_Rust.zip
             SHA256SUMS.txt

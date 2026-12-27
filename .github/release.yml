@@ -1,0 +1,21 @@
+changelog:
+  categories:
+    - title: "Added"
+      labels:
+        - "added"
+        - "feature"
+        - "enhancement"
+    - title: "Updated"
+      labels:
+        - "updated"
+        - "update"
+        - "maintenance"
+        - "dependencies"
+    - title: "Removed"
+      labels:
+        - "removed"
+        - "removal"
+        - "breaking-change"
+    - title: "Other changed"
+      labels:
+        - "*"
